@@ -1,0 +1,12 @@
+---
+pagination:
+  data: trades
+  size: 1
+  alias: item
+permalink: "rams/{{ item.slug }}/index.html"
+layout: layouts/ramspage.njk
+eleventyComputed:
+  title: "{{ item.h1_title }}"
+  description: "{{ item.meta_description }}"
+tags: rams
+---

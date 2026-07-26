@@ -1,0 +1,104 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <ol>
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a itemprop="item" href="{{ '/' | url }}"><span itemprop="name">Home</span></a>
+      <meta itemprop="position" content="1">
+    </li>
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a itemprop="item" href="{{ '/rams/' | url }}"><span itemprop="name">RAMS</span></a>
+      <meta itemprop="position" content="2">
+    </li>
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span itemprop="name">{{ item.trade }}</span>
+      <meta itemprop="position" content="3">
+    </li>
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span itemprop="name">{{ item.task_name }}</span>
+      <meta itemprop="position" content="4">
+    </li>
+  </ol>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>{{ item.h1_title }}</h1>
+      <div class="trust-badges">
+        <span class="badge">&#10003; CDM 2015 Compliant</span>
+        <span class="badge">&#10003; Instant PDF Email</span>
+        <span class="badge">&#10003; Accepted by UK Main Contractors</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <!-- Replace YOUR_FORM_ID with the Tally.so form for this trade -->
+      <iframe
+        data-tally-src="https://tally.so/embed/YOUR_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1"
+        loading="lazy"
+        width="100%"
+        height="500"
+        frameborder="0"
+        title="{{ item.task_name }} RAMS Request Form">
+      </iframe>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <section class="regs">
+    <h2>Applicable Regulations</h2>
+    <div class="chip-row">
+      {% for reg in item.applicable_regs %}
+      <span class="pill">{{ reg }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="hazards">
+    <h2>Hazard &amp; Risk Assessment</h2>
+    <div class="hazard-grid">
+      {% for hazard in item.hazards %}
+      <div class="hazard-card">
+        <span class="hazard-eyebrow">Hazard</span>
+        <h3>{{ hazard.name }}</h3>
+        <p><strong>Control:</strong> {{ hazard.control }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="ppe">
+    <h2>Required PPE</h2>
+    <div class="ppe-badges">
+      {% for ppe in item.required_ppe %}
+      <span class="ppe-badge">{{ ppe }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>{{ item.faq_q1 }}</h3>
+      <p>{{ item.faq_a1 }}</p>
+    </div>
+  </section>
+</main>
+
+{% set faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": item.faq_q1,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.faq_a1
+      }
+    }
+  ]
+} %}
+<script type="application/ld+json">{{ faqSchema | dump | safe }}</script>
